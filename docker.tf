@@ -1,5 +1,5 @@
 resource "aws_instance" "this" {
-  ami                    = "ami-0220d79f3f480ecf5" # This is our devops-practice AMI ID
+  ami                    = "ami-0055977a6e828a4f4" # This is our devops-practice AMI IDi
   vpc_security_group_ids = [aws_security_group.allow_all_docker.id]
   instance_type          = "t3.micro"
 
