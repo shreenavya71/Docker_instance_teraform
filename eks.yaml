@@ -1,12 +1,13 @@
 apiVersion: eksctl.io/v1alpha5
-kind: ClusterConfig
+kind: ClusterConfig  #Specifies that you want to create an EKS cluster configuration.
 
 metadata:
-  name: expense
-  region: us-east-1
+  name: expense   #Your EKS cluster name will be expense.
+  region: us-east-1   #AWS will create your cluster in the Northern Virginia region.
 
-managedNodeGroups:   #you need to give managedNodeGroups, so that aws will manage your groups
+managedNodeGroups:   #you need to give managedNodeGroups, so that aws will manage your groups, 
+                      # A node group is a collection of EC2 instances that act as Kubernetes worker nodes.
   - name: expense
-    instanceTypes: ["m5.large", "c3.large","c4.large","c5.large"]
+    instanceTypes: ["m5.large", "c3.large","c4.large","c5.large"] # EKS can select an available instance type from this list for Spot capacity.
     desiredCapacity: 3
     spot: true
